@@ -9,6 +9,7 @@ import {
 } from 'ai'
 import { Section } from '@/components/section'
 import { BotMessage } from '@/components/message'
+import { ReasoningPartView } from '@/components/reasoning-part'
 import { getTools } from './tools'
 import { getModel } from '../utils'
 import { MapProvider } from '@/lib/store/settings'
@@ -89,7 +90,9 @@ export async function researcher(
   drawnFeatures?: DrawnFeature[]
 ) {
   let fullResponse = ''
+  let fullReasoning = ''
   let hasError = false
+  let reasoningStream: ReturnType<typeof createStreamableValue<string>> | null = null
 
   const answerSection = (
     <Section title="response">
@@ -125,7 +128,22 @@ export async function researcher(
 
   for await (const delta of result.fullStream) {
     switch (delta.type) {
+      case 'reasoning':
+        if (delta.textDelta) {
+          if (!reasoningStream) {
+            reasoningStream = createStreamableValue('')
+            uiStream.append(<ReasoningPartView content={reasoningStream.value} />)
+          }
+          fullReasoning += delta.textDelta
+          reasoningStream.update(fullReasoning)
+        }
+        break
+
       case 'text-delta':
+        if (reasoningStream) {
+          reasoningStream.done()
+          reasoningStream = null
+        }
         if (delta.textDelta) {
           if (fullResponse.length === 0 && delta.textDelta.length > 0) {
             uiStream.update(answerSection)
@@ -136,6 +154,10 @@ export async function researcher(
         break
 
       case 'tool-call':
+        if (reasoningStream) {
+          reasoningStream.done()
+          reasoningStream = null
+        }
         toolCalls.push(delta)
         break
 
@@ -148,10 +170,18 @@ export async function researcher(
         break
 
       case 'error':
+        if (reasoningStream) {
+          reasoningStream.done()
+          reasoningStream = null
+        }
         hasError = true
         fullResponse += `\n\nError: Tool execution failed.`
         break
     }
+  }
+
+  if (reasoningStream) {
+    reasoningStream.done()
   }
 
   messages.push({

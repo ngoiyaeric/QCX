@@ -1,11 +1,140 @@
 $ next dev --turbo
- ⚠ Port 3000 is in use, using available port 3003 instead.
-   ▲ Next.js 15.3.6 (Turbopack)
-   - Local:        http://localhost:3003
-   - Network:      http://192.168.0.2:3003
-   - Environments: .env.local, .env
+   ▲ Next.js 15.3.8 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.2:3000
+   - Environments: .env
 
  ✓ Starting...
  ○ Compiling middleware ...
- ✓ Compiled middleware in 648ms
- ✓ Ready in 2.5s
+ ✓ Compiled middleware in 626ms
+ ✓ Ready in 2.1s
+ ○ Compiling / ...
+ ✓ Compiled / in 26.5s
+Chat DB actions loaded. Ensure getCurrentUserId() is correctly implemented for server-side usage if applicable.
+ GET / 200 in 30943ms
+ GET / 200 in 2789ms
+ GET / 200 in 2828ms
+ GET / 200 in 2073ms
+ GET / 200 in 2089ms
+ GET / 200 in 1923ms
+ GET / 200 in 2143ms
+ GET / 200 in 1941ms
+ GET / 200 in 2110ms
+ GET / 200 in 1918ms
+ GET / 200 in 1984ms
+ GET / 200 in 1933ms
+ GET / 200 in 1985ms
+ GET / 200 in 1304ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 1865ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 1626ms
+ GET / 200 in 1004ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 993ms
+ GET / 200 in 961ms
+ GET / 200 in 1050ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 955ms
+ GET / 200 in 943ms
+ GET / 200 in 947ms
+ GET / 200 in 919ms
+ GET / 200 in 1006ms
+ GET / 200 in 925ms
+ GET / 200 in 1012ms
+ GET / 200 in 904ms
+ GET / 200 in 1053ms
+ GET / 200 in 969ms
+ GET / 200 in 1060ms
+ GET / 200 in 2354ms
+ GET / 200 in 1099ms
+ GET / 200 in 2271ms
+ GET / 200 in 2280ms
+ GET / 200 in 4679ms
+ GET / 200 in 1110ms
+ GET / 200 in 2327ms
+ GET / 200 in 1021ms
+ GET / 200 in 1326ms
+ GET / 200 in 1028ms
+ GET / 200 in 1413ms
+ GET / 200 in 1304ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 1520ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 1253ms
+ GET / 200 in 996ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 898ms
+ GET / 200 in 914ms
+ GET / 200 in 1040ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 1027ms
+ GET / 200 in 955ms
+ GET / 200 in 958ms
+ GET / 200 in 911ms
+ GET / 200 in 983ms
+ GET / 200 in 891ms
+ GET / 200 in 1013ms
+ GET / 200 in 965ms
+ GET / 200 in 984ms
+ GET / 200 in 927ms
+ GET / 200 in 1022ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 1063ms
+ GET / 200 in 895ms
+ GET / 200 in 3381ms
+ GET / 200 in 3421ms
+ GET / 200 in 1405ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 1832ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 985ms
+ GET / 200 in 951ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 908ms
+ GET / 200 in 879ms
+ GET / 200 in 1136ms
+[Auth] Supabase URL or Anon Key is not set for server-side auth.
+ POST / 200 in 1116ms
+ ✓ Compiled middleware in 2ms
+ ○ Compiling /test-reasoning ...
+ ✓ Compiled /test-reasoning in 7.3s
+ ⨯ ./app/test-reasoning/page.tsx:4:1
+Export createStreamableValue doesn't exist in target module
+[0m [90m 2 |[39m[0m
+[0m [90m 3 |[39m [36mimport[39m { [33mReasoningPartView[39m } [36mfrom[39m [32m'@/components/reasoning-part'[39m[0m
+[0m[31m[1m>[22m[39m[90m 4 |[39m [36mimport[39m { createStreamableValue } [36mfrom[39m [32m'ai/rsc'[39m[0m
+[0m [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[0m
+[0m [90m 5 |[39m [36mimport[39m { useEffect[33m,[39m useState } [36mfrom[39m [32m'react'[39m[0m
+[0m [90m 6 |[39m[0m
+[0m [90m 7 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mTestReasoningPage[39m() {[0m
+
+The export createStreamableValue was not found in module [project]/node_modules/ai/rsc/dist/rsc-client.mjs [app-client] (ecmascript) <exports>.
+Did you mean to import readStreamableValue?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+
+
+./app/test-reasoning/page.tsx:4:1
+Export createStreamableValue doesn't exist in target module
+[0m [90m 2 |[39m[0m
+[0m [90m 3 |[39m [36mimport[39m { [33mReasoningPartView[39m } [36mfrom[39m [32m'@/components/reasoning-part'[39m[0m
+[0m[31m[1m>[22m[39m[90m 4 |[39m [36mimport[39m { createStreamableValue } [36mfrom[39m [32m'ai/rsc'[39m[0m
+[0m [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[0m
+[0m [90m 5 |[39m [36mimport[39m { useEffect[33m,[39m useState } [36mfrom[39m [32m'react'[39m[0m
+[0m [90m 6 |[39m[0m
+[0m [90m 7 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mTestReasoningPage[39m() {[0m
+
+The export createStreamableValue was not found in module [project]/node_modules/ai/rsc/dist/rsc-client.mjs [app-ssr] (ecmascript) <exports>.
+Did you mean to import readStreamableValue?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 2.1s
+ GET /test-reasoning 500 in 9621ms
+ ✓ Compiled in 1069ms
+ ✓ Compiled /test-reasoning in 121ms
+ GET /test-reasoning 200 in 1691ms
+ POST /test-reasoning 200 in 3419ms
+ ✓ Compiled middleware in 6ms

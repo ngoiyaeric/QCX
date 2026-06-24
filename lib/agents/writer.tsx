@@ -2,6 +2,7 @@ import { createStreamableUI, createStreamableValue } from 'ai/rsc'
 import { CoreMessage, LanguageModel, streamText as nonexperimental_streamText } from 'ai'
 import { Section } from '@/components/section'
 import { BotMessage } from '@/components/message'
+import { ReasoningPartView } from '@/components/reasoning-part'
 import { getModel } from '../utils'
 
 export async function writer(
@@ -11,12 +12,14 @@ export async function writer(
   messages: CoreMessage[]
 ) {
   let fullResponse = ''
+  let fullReasoning = ''
+  let reasoningStream: ReturnType<typeof createStreamableValue<string>> | null = null
+
   const answerSection = (
     <Section title="response">
       <BotMessage content={streamText.value} />
     </Section>
   )
-  uiStream.append(answerSection)
 
   // Default system prompt, used if dynamicSystemPrompt is not provided
   const default_system_prompt = `As a professional writer, your job is to generate a comprehensive and informative, yet concise answer of 400 words or less for the given question based solely on the provided search results (URL and content). You must only use information from the provided search results. Use an unbiased and journalistic tone. Combine search results and mapbox results together into a coherent answer. Do not repeat text. If there are any images or maps relevant to your answer, be sure to include them as well. Aim to directly address the user's question, augmenting your response with insights gleaned from the search results and the mapbox tool.
@@ -38,11 +41,44 @@ export async function writer(
     messages
   })
 
-  for await (const text of result.textStream) {
-    if (text) {
-      fullResponse += text
-      streamText.update(fullResponse)
+  for await (const delta of result.fullStream) {
+    switch (delta.type) {
+      case 'reasoning':
+        if (delta.textDelta) {
+          if (!reasoningStream) {
+            reasoningStream = createStreamableValue('')
+            uiStream.append(<ReasoningPartView content={reasoningStream.value} />)
+          }
+          fullReasoning += delta.textDelta
+          reasoningStream.update(fullReasoning)
+        }
+        break
+
+      case 'text-delta':
+        if (reasoningStream) {
+          reasoningStream.done()
+          reasoningStream = null
+        }
+        if (delta.textDelta) {
+          if (fullResponse.length === 0 && delta.textDelta.length > 0) {
+            uiStream.append(answerSection)
+          }
+          fullResponse += delta.textDelta
+          streamText.update(fullResponse)
+        }
+        break
+
+      case 'error':
+        if (reasoningStream) {
+          reasoningStream.done()
+          reasoningStream = null
+        }
+        break
     }
+  }
+
+  if (reasoningStream) {
+    reasoningStream.done()
   }
 
   streamText.done()
